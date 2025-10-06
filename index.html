@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab 1</title>
+    <link rel="stylesheet" href="./style/index.css" />
+</head>
+
+<body>
+    <header>
+        <section class="header">
+            <div class="container header__container">
+
+                <div class="nav-bar">
+                    <div class="logo">
+                        <img class="trk" src="img/trinkle.png" alt="trk">
+                        <p class="trafico">TRAFICO.</p>
+                    </div>
+                    <nav class="menu">
+                        <ul class="menu_list">
+                            <li>
+                                <a class="menu_link" href="#about" onclick="scrollToSection('about')">ABOUT</a>
+                            </li>
+                            <li>
+                                <a class="menu_link" href="#how-to" onclick="scrollToSection('how-to')">HOW TO</a>
+                            </li>
+                            <li>
+                                <a class="menu_link" href="#">FAQS</a>
+                            </li>
+                            <li>
+                                <a class="menu_link" id="btn" href="#">CONTACT US</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="header-container">
+                    <img class="background" src="img/backimg.png" alt="background">
+                </div>
+                <p class="text">
+                    Your awesome traffic permit consultant.
+                </p>
+                <a class="start" href="#">GET STARTED →</a>
+                <img class="car" src="img/car.png">
+        </section>
+    </header>
+    <main>
+
+        <section class="main" id="about">
+            <div class="man-container">
+                <div class="text-container">
+                    <h2 class="h2">ABOUT US</h2>
+                    <p class="text-block">The occupational traffic permit is one of the most important things in the
+                        company when carrying out freight transport. In fact, it is a prerequisite for doing business
+                        traffic at all.</p>
+                    <p class="o-text">How do you do when you need to obtain a commercial traffic permit for freight
+                        transport to your business?</p>
+                </div>
+
+                <div class="man-foto">
+                    <img src="img/man.png" alt="man">
+                </div>
+            </div>
+
+
+            <div class="women-container" id="how-to">
+                <div class="women-foto">
+                    <img id="foto" src="img/women.png" alt="women">
+                </div>
+                <div class="w-text">
+                    <p class="hta">How to apply</p>
+                    <p class="text-when">When applying for a traffic permit, there are certain requirements that you
+                        must meet that are included in the examination: requirements for professional knowledge, solid
+                        establishment, good reputation and financial resources. Important to remember is to confirm your
+                        application for a traffic permit by the company's company signer or CEO.</p>
+                </div>
+        </section>
+        <div class="comments">
+            <section class="texter">
+                <p class="about_us">ABOUT US</p>
+                <p class="out">Out Awesome Clients</p>
+        </div>
+        <div class="comments-container">
+            <div class="comment-box" id="yes">
+                <p class="comment">Yes, you will need to have the land owner sign the permit application as the
+                    Permittee, and
+                    you sign the permit as the Applicant or Agent for the Permittee.</p>
+                <div class="author-info">
+                    <img class="face" id="isak" src="img/isak.png" alt="Isak Pettersson">
+                    <p class="author-name">Isak Pettersson</p>
+                </div>
+            </div>
+
+            <div class="comment-box" id="from">
+                <p class="comment">From most barricade or traffic control companies located in the phone book. They
+                    employ
+                    certified Traffic Control Supervisors (TCS) who can generate and certify the traffic control plan.
+                </p>
+                <div class="author-info">
+                    <img class="face" id="simon" src="img/simon.png" alt="Simon Sandberg">
+                    <p class="author-name">Simon Sandberg</p>
+                </div>
+            </div>
+
+            <div class="comment-box" id="an">
+                <p class="comment">An A-Line, or access restriction deed is a property right that has been obtained by
+                    CDOT for
+                    the sole purpose of prohibiting direct</p>
+                <div class="author-info">
+                    <img class="face" id="isak2" src="img/isak2.png" alt="Isak Pettersson">
+                    <p class="author-name">Isak Pettersson</p>
+                </div>
+            </div>
+        </div>
+        </section>
+    </main>
+    <footer>
+        <section class="footer">
+            <div class="footer-info">
+                <p class="copy">Copyright @ 2019</p>
+                <div id="trf">
+                    <img id="trk" src="img/footer_trink.png" alt="trinkle">
+                    <p class="trfk">TRAFICO.</p>
+                </div>
+                <img class="media" src="img/media.png" alt="media">
+        </section>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

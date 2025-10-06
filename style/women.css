@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+
+
+
+
+
+    .women-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 auto; /* Центрує контейнер горизонтально */
+        max-width: 1200px; /* Встановлює максимальну ширину контейнера */
+        width: 100%; /* Задає ширину контейнера на 100% від доступного простору */
+    }
+    
+    .women-foto {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+        padding-right: 20px;
+    }
+
+    .women-foto img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .w-text {
+        flex: 1;
+        padding-left: 20px;
+    }
+
+    .hta {
+        font-family: Rubik;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 40px;
+        letter-spacing: 0.1em;
+        text-align: left;
+        color: #EE4D47;
+        margin-bottom: 10px;
+    }
+
+    .text-when {
+
+        font-family: Rubik;
+        font-size: 18px;
+        font-weight: 300;
+        line-height: 40px;
+        text-align: left;
+        color: #402B2B;
+    }
+
