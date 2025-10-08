@@ -1,10 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@700&display=swap');
 
 .footer {
-
     max-width: 100%;
-margin-top: 184px;
     width: 100%;
     background-color: #F16353;
     padding: 20px 0; 

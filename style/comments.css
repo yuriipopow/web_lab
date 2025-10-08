@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@700&display=swap');
 
 .about_us {
     color: #EE4D47;
@@ -38,12 +37,10 @@
 
 
 .comment-box {
-        padding: 48px;
-
     background-color: #FFFFFF;
     border-radius: 8px;
+    padding: 20px;
     width: 300px;
-    box-shadow: 0px 20px 40px 0px rgba(238, 77, 71, 0.1);
     margin-bottom: 20px;
     position: relative;
     display: flex;
@@ -56,22 +53,20 @@
 .comment {
     font-family: 'Rubik', sans-serif;
     font-size: 16px;
-
-    line-height: 30px;
+    font-weight: 20;
+    line-height: 20px;
     text-align: left;
-    font-weight: 300;
     color: #402B2B;
     margin-bottom: 65px;
     word-wrap: break-word;
 }
 
 .author-info {
-    left: 20px;
-    bottom: 20px;
     display: flex;
     align-items: center;
     position: absolute;
-    
+    bottom: 10px;
+    left: 10px;
 }
 
 .face {
@@ -82,9 +77,9 @@
 }
 
 .author-name {
-    font-family: 'Roboto';
-    font-size: 16px;
-    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     color: #402B2B;
 }
 
@@ -119,7 +114,7 @@
         font-family: 'Rubik', sans-serif;
         font-size: 16px;
         font-weight: 20;
-        line-height: 30px;
+        line-height: 20px;
         text-align: left;
         color: #402B2B;
         margin-bottom: 80px;

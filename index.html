@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lab 1</title>
+    <title>lab 2</title>
     <link rel="stylesheet" href="./style/index.css" />
 </head>
 
@@ -12,6 +12,11 @@
     <header>
         <section class="header">
             <div class="container header__container">
+                <button class="header__burger-btn" id="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
                 <div class="nav-bar">
                     <div class="logo">
@@ -20,18 +25,23 @@
                     </div>
                     <nav class="menu">
                         <ul class="menu_list">
+
                             <li>
-                                <a class="menu_link" href="#about" onclick="scrollToSection('about')">ABOUT</a>
+                                <a class="menu_link" href="#">ABOUT</a>
                             </li>
+
                             <li>
-                                <a class="menu_link" href="#how-to" onclick="scrollToSection('how-to')">HOW TO</a>
+                                <a class="menu_link" href="#">HOW TO</a>
                             </li>
+
                             <li>
                                 <a class="menu_link" href="#">FAQS</a>
                             </li>
+
                             <li>
                                 <a class="menu_link" id="btn" href="#">CONTACT US</a>
                             </li>
+
                         </ul>
                     </nav>
                 </div>
@@ -42,12 +52,11 @@
                     Your awesome traffic permit consultant.
                 </p>
                 <a class="start" href="#">GET STARTED →</a>
-                <img class="car" src="img/car.png">
+                <img class="car" src="img/car.png" onclick="carSlide()">
         </section>
     </header>
     <main>
-
-        <section class="main" id="about">
+        <section class="main">
             <div class="man-container">
                 <div class="text-container">
                     <h2 class="h2">ABOUT US</h2>
@@ -63,8 +72,7 @@
                 </div>
             </div>
 
-
-            <div class="women-container" id="how-to">
+            <div class="women-container">
                 <div class="women-foto">
                     <img id="foto" src="img/women.png" alt="women">
                 </div>
@@ -123,15 +131,13 @@
                     <img id="trk" src="img/footer_trink.png" alt="trinkle">
                     <p class="trfk">TRAFICO.</p>
                 </div>
-                <img class="media" src="img/media.png" alt="media">
+                <a href="https://www.instagram.com/">
+                    <img class="media" src="img/media.png" alt="media">
+                </a>
         </section>
     </footer>
 
-    <script>
-        function scrollToSection(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-        }
-    </script>
+    <script src="scipt.js"></script>
 </body>
 
 </html>
