@@ -1,143 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>lab 2</title>
-    <link rel="stylesheet" href="./style/index.css" />
+    <title>Перегляд даних: Штучні Ялинки</title>
+    <!-- Підключення Tailwind CSS для базового стилю -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
 </head>
+<body class="p-6">
 
-<body>
-    <header>
-        <section class="header">
-            <div class="container header__container">
-                <button class="header__burger-btn" id="burger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-lg">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800 border-b pb-2">Каталог Штучних Ялинок</h1>
 
-                <div class="nav-bar">
-                    <div class="logo">
-                        <img class="trk" src="img/trinkle.png" alt="trk">
-                        <p class="trafico">TRAFICO.</p>
-                    </div>
-                    <nav class="menu">
-                        <ul class="menu_list">
-
-                            <li>
-                                <a class="menu_link" href="#">ABOUT</a>
-                            </li>
-
-                            <li>
-                                <a class="menu_link" href="#">HOW TO</a>
-                            </li>
-
-                            <li>
-                                <a class="menu_link" href="#">FAQS</a>
-                            </li>
-
-                            <li>
-                                <a class="menu_link" id="btn" href="#">CONTACT US</a>
-                            </li>
-
-                        </ul>
-                    </nav>
-                </div>
-                <div class="header-container">
-                    <img class="background" src="img/backimg.png" alt="background">
-                </div>
-                <p class="text">
-                    Your awesome traffic permit consultant.
-                </p>
-                <a class="start" href="#">GET STARTED →</a>
-                <img class="car" src="img/car.png" onclick="carSlide()">
-        </section>
-    </header>
-    <main>
-        <section class="main">
-            <div class="man-container">
-                <div class="text-container">
-                    <h2 class="h2">ABOUT US</h2>
-                    <p class="text-block">The occupational traffic permit is one of the most important things in the
-                        company when carrying out freight transport. In fact, it is a prerequisite for doing business
-                        traffic at all.</p>
-                    <p class="o-text">How do you do when you need to obtain a commercial traffic permit for freight
-                        transport to your business?</p>
-                </div>
-
-                <div class="man-foto">
-                    <img src="img/man.png" alt="man">
-                </div>
+        <!-- Блок управління (Сортування та Пошук) -->
+        <div class="flex flex-col md:flex-row gap-4 mb-6 p-4 border rounded-lg bg-gray-50">
+            <!-- Пошук -->
+            <div class="flex-1">
+                <label for="searchInput" class="block text-sm font-medium text-gray-700 mb-1">Пошук за Виробником / Матеріалом</label>
+                <input type="text" id="searchInput" placeholder="Введіть назву або матеріал..."
+                       class="w-full p-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500">
             </div>
 
-            <div class="women-container">
-                <div class="women-foto">
-                    <img id="foto" src="img/women.png" alt="women">
-                </div>
-                <div class="w-text">
-                    <p class="hta">How to apply</p>
-                    <p class="text-when">When applying for a traffic permit, there are certain requirements that you
-                        must meet that are included in the examination: requirements for professional knowledge, solid
-                        establishment, good reputation and financial resources. Important to remember is to confirm your
-                        application for a traffic permit by the company's company signer or CEO.</p>
-                </div>
-        </section>
-        <div class="comments">
-            <section class="texter">
-                <p class="about_us">ABOUT US</p>
-                <p class="out">Out Awesome Clients</p>
-        </div>
-        <div class="comments-container">
-            <div class="comment-box" id="yes">
-                <p class="comment">Yes, you will need to have the land owner sign the permit application as the
-                    Permittee, and
-                    you sign the permit as the Applicant or Agent for the Permittee.</p>
-                <div class="author-info">
-                    <img class="face" id="isak" src="img/isak.png" alt="Isak Pettersson">
-                    <p class="author-name">Isak Pettersson</p>
-                </div>
-            </div>
-
-            <div class="comment-box" id="from">
-                <p class="comment">From most barricade or traffic control companies located in the phone book. They
-                    employ
-                    certified Traffic Control Supervisors (TCS) who can generate and certify the traffic control plan.
-                </p>
-                <div class="author-info">
-                    <img class="face" id="simon" src="img/simon.png" alt="Simon Sandberg">
-                    <p class="author-name">Simon Sandberg</p>
-                </div>
-            </div>
-
-            <div class="comment-box" id="an">
-                <p class="comment">An A-Line, or access restriction deed is a property right that has been obtained by
-                    CDOT for
-                    the sole purpose of prohibiting direct</p>
-                <div class="author-info">
-                    <img class="face" id="isak2" src="img/isak2.png" alt="Isak Pettersson">
-                    <p class="author-name">Isak Pettersson</p>
-                </div>
+            <!-- Сортування -->
+            <div class="w-full md:w-52">
+                <label for="sortSelect" class="block text-sm font-medium text-gray-700 mb-1">Сортувати</label>
+                <select id="sortSelect"
+                        class="w-full p-2 border border-gray-300 rounded-md bg-white focus:ring-green-500 focus:border-green-500">
+                    <option value="default">За замовчуванням</option>
+                    <option value="price_asc">Ціна (від меншої)</option>
+                    <option value="price_desc">Ціна (від більшої)</option>
+                    <option value="height_asc">Висота (від меншої)</option>
+                    <option value="height_desc">Висота (від більшої)</option>
+                </select>
             </div>
         </div>
-        </section>
-    </main>
-    <footer>
-        <section class="footer">
-            <div class="footer-info">
-                <p class="copy">Copyright @ 2019</p>
-                <div id="trf">
-                    <img id="trk" src="img/footer_trink.png" alt="trinkle">
-                    <p class="trfk">TRAFICO.</p>
-                </div>
-                <a href="https://www.instagram.com/">
-                    <img class="media" src="img/media.png" alt="media">
-                </a>
-        </section>
-    </footer>
 
+        <!-- Результати пошуку та сортування -->
+        <div id="treesList" class="space-y-4">
+            <!-- Тут будуть відображатися картки ялинок -->
+        </div>
+
+        <!-- Блок підсумків -->
+        <div class="mt-8 pt-4 border-t-2 border-green-500">
+            <h2 class="text-xl font-semibold text-gray-800">Підсумки:</h2>
+            <p id="totalCount" class="text-lg mt-2 p-3 bg-green-100 rounded-lg shadow-sm">
+                <!-- Загальна сума буде тут -->
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Підключення зовнішнього файлу скриптів -->
     <script src="scipt.js"></script>
 </body>
-
 </html>
