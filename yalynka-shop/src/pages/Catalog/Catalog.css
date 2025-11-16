@@ -1,0 +1,17 @@
+.catalog { padding: 2rem 0 3rem; }
+.catalog__title {
+  font-size: 2.2rem;
+  margin: 0 0 .5rem;
+  font-weight: 700;
+  color: #14532d;
+}
+.catalog__subtitle {
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  color: #475569;
+}
+.catalog__grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}

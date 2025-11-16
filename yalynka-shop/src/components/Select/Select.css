@@ -1,0 +1,13 @@
+.select-wrapper { display: inline-flex; }
+.select {
+  font-size: 0.95rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #94a3b8;
+  background: #fff;
+  color: #0f172a;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.select:focus { border-color: #15803d; box-shadow: 0 0 0 3px rgba(21,128,61,.25); }
+.select:disabled { opacity: .55; cursor: not-allowed; }
