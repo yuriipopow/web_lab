@@ -1,0 +1,30 @@
+.loader {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 2rem;
+}
+.lds-dual-ring {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+}
+.lds-dual-ring:after {
+  content: " ";
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 6px;
+  border-radius: 50%;
+  border: 6px solid #15803d;
+  border-color: #15803d transparent #15803d transparent;
+  animation: lds-dual-ring 1.2s linear infinite;
+}
+@keyframes lds-dual-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

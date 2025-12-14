@@ -1,12 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import ItemCard from '../../components/ItemCard/ItemCard';
 import './Catalog.css';
 import { useProducts } from '../../context/ProductsContext';
 import Select from '../../components/Select/Select';
 import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
+import Loader from '../../components/Loader/Loader';
 
 function Catalog() {
-  const { products } = useProducts();
+  const { products, fetchProducts, loading } = useProducts();
 
   // filter state
   const [search, setSearch] = useState('');
@@ -14,22 +15,21 @@ function Catalog() {
   const [minHeight, setMinHeight] = useState('');
   const [maxHeight, setMaxHeight] = useState('');
 
-  const filtered = useMemo(() => {
-    return products.filter(p => {
-      const text = search.toLowerCase().trim();
-      const matchesText = !text || p.name.toLowerCase().includes(text) || p.material.toLowerCase().includes(text);
-      const matchesType = !type || p.type === type;
-      const matchesMin = !minHeight || p.height_cm >= Number(minHeight);
-      const matchesMax = !maxHeight || p.height_cm <= Number(maxHeight);
-      return matchesText && matchesType && matchesMin && matchesMax;
-    });
-  }, [products, search, type, minHeight, maxHeight]);
+  // fetch from backend when filter values change (now including search)
+  useEffect(() => {
+    // build params expected by API
+    fetchProducts({ type, minHeight, maxHeight, q: search });
+  }, [type, minHeight, maxHeight, search, fetchProducts]);
+
+  // products already filtered server-side; keep simple mapping
+  const filtered = useMemo(() => products || [], [products]);
 
   const resetFilters = () => {
     setSearch('');
     setType('');
     setMinHeight('');
     setMaxHeight('');
+    fetchProducts({});
   };
 
   return (
@@ -75,11 +75,18 @@ function Catalog() {
           Знайдено: <strong>{filtered.length}</strong>
         </div>
       </div>
-      <div className="catalog__grid">
-        {filtered.map(v => (
-          <ItemCard key={v.id} variant={v} />
-        ))}
-      </div>
+
+      {loading ? (
+        <div style={{display:'flex', justifyContent:'center'}}>
+          <Loader size={64} />
+        </div>
+      ) : (
+        <div className="catalog__grid">
+          {filtered.map(v => (
+            <ItemCard key={v.id} variant={v} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

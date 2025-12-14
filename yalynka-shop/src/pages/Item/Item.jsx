@@ -1,13 +1,61 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useProducts } from '../../context/ProductsContext';
 import PrimaryButton from '../../components/PrimaryButton/PrimaryButton';
 import './Item.css';
+import Loader from '../../components/Loader/Loader';
+import * as productsApi from '../../api/productsApi';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../../store/actions';
 
 function Item() {
   const { id } = useParams();
   const { products } = useProducts();
-  const product = products.find(p => p.id === id);
+  const ctxProduct = products.find(p => p.id === id);
+
+  const [product, setProduct] = useState(ctxProduct || null);
+  const [loading, setLoading] = useState(!ctxProduct);
+
+  useEffect(() => {
+    let mounted = true;
+    async function load() {
+      setLoading(true);
+      try {
+        const data = await productsApi.getProductById(id);
+        if (mounted) setProduct(data);
+      } catch (err) {
+        console.error('Failed to load product', err);
+        if (mounted) setProduct(null);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    }
+    // fetch if not present in context or to ensure freshest data
+    if (!ctxProduct) {
+      load();
+    } else {
+      // still attempt to fetch to ensure up-to-date (optional)
+      // you can comment out the next line to avoid extra request
+      load();
+    }
+    return () => { mounted = false; };
+  }, [id, ctxProduct]);
+
+  const dispatch = useDispatch();
+
+  const handleAdd = () => {
+    if (product) {
+      dispatch(addToCart(product));
+    }
+  };
+
+  if (loading) {
+    return (
+      <section className="item container" style={{display:'flex', justifyContent:'center'}}>
+        <Loader size={64} />
+      </section>
+    );
+  }
 
   if (!product) {
     return (
@@ -34,7 +82,7 @@ function Item() {
             <li><strong>Тип:</strong> {product.type === 'live' ? 'Жива' : 'Штучна'}</li>
           </ul>
           <p className="item__price">{product.price_uah.toLocaleString('uk-UA')} грн</p>
-          <PrimaryButton>Додати в кошик</PrimaryButton>
+          <PrimaryButton onClick={handleAdd}>Додати в кошик</PrimaryButton>
           <div className="item__actions">
             <Link to="/catalog" className="item__back">← До каталогу</Link>
             <Link to="/" className="item__back">На головну</Link>

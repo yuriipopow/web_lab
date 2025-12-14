@@ -1,0 +1,11 @@
+.success { padding:3rem 0; display:flex; justify-content:center; }
+.success__card {
+  max-width:820px;
+  background:#fff;
+  padding:2rem;
+  border-radius:12px;
+  box-shadow:0 6px 24px -6px rgba(0,0,0,.12);
+  text-align:left;
+}
+.success__details ul { list-style:none; padding:0; margin:0.5rem 0 1rem; }
+.success__details li { margin:0.35rem 0; }

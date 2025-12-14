@@ -1,0 +1,11 @@
+.form-error {
+  margin: 0.5rem 0 1rem;
+  background: #fff7ed;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+}
+.form-error ul { margin:0; padding-left:1.25rem; }
+.form-error li { margin:0.25rem 0; font-size:.95rem; }
+.form-error strong { margin-right:.4rem; }

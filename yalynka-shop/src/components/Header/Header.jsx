@@ -1,7 +1,13 @@
 import './Header.css';
 import { Link, NavLink } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 function Header() {
+  const total = useSelector(state => {
+    const items = state?.cart?.items || {};
+    return Object.values(items).reduce((s, it) => s + (it.qty || 0), 0);
+  });
+
   return (
     <header className="header">
       <nav className="header__nav container">
@@ -16,7 +22,7 @@ function Header() {
         </div>
         <Link to="/cart" className="header__cart">
           🛒
-          <span className="header__cart-badge">0</span>
+          <span className="header__cart-badge">{total}</span>
         </Link>
       </nav>
     </header>
