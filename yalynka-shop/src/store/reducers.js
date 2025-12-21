@@ -8,6 +8,7 @@ import {
   INCREMENT_ITEM_HEIGHT,
   DECREMENT_ITEM_HEIGHT,
   SET_ITEM_HEIGHT
+  , SET_CART
 } from './actions';
 
 const initialCartState = {
@@ -132,6 +133,11 @@ function cartReducer(state = initialCartState, action) {
 
     case CLEAR_CART:
       return initialCartState;
+
+    case SET_CART: {
+      const cart = action.payload || initialCartState;
+      return { ...cart };
+    }
 
     default:
       return state;

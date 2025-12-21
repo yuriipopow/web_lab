@@ -1,0 +1,5 @@
+.auth { padding:3rem 0; }
+.auth__form { max-width:520px; margin-top:1rem; display:flex; flex-direction:column; gap:1rem; }
+.auth__field { display:flex; flex-direction:column; gap:.4rem; }
+.auth__field input, .auth__field textarea { padding:.6rem .8rem; border:1px solid #cbd5e1; border-radius:8px; }
+.auth__error { color:#b91c1c; font-size:.9rem; margin-top:.25rem; }

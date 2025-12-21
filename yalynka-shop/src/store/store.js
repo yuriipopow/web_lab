@@ -1,13 +1,11 @@
 import { createStore } from 'redux';
 import rootReducer from './reducers';
-
-const LOCAL_STORAGE_KEY = 'yalynka_cart_v1';
+import { loadCartForCurrentUser, saveCartForCurrentUser } from '../utils/cartStorage';
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (!raw) return undefined;
-    const cart = JSON.parse(raw);
+    const cart = loadCartForCurrentUser();
+    if (!cart) return undefined;
     return { cart };
   } catch (err) {
     console.error('loadState error', err);
@@ -18,7 +16,7 @@ function loadState() {
 function saveState(fullState) {
   try {
     const cart = fullState && fullState.cart ? fullState.cart : { items: {} };
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cart));
+    saveCartForCurrentUser(cart);
   } catch (err) {
     console.error('saveState error', err);
   }

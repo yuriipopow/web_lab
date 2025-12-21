@@ -6,15 +6,26 @@ import FormError from '../../components/FormError/FormError';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { clearCart } from '../../store/actions';
+import { loadLastOrderForCurrentUser, saveLastOrderForCurrentUser } from '../../utils/cartStorage';
+import { getUserEmail } from '../../utils/auth';
 
 function Checkout() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const initialValues = {
+  // try load last order for current user to prefill form
+  const last = loadLastOrderForCurrentUser();
+  const initialValues = last && last.values ? {
+    firstName: last.values.firstName || '',
+    lastName: last.values.lastName || '',
+    email: last.values.email || getUserEmail() || '',
+    phone: last.values.phone || '',
+    address: last.values.address || '',
+    postalCode: last.values.postalCode || ''
+  } : {
     firstName: '',
     lastName: '',
-    email: '',
+    email: getUserEmail() || '',
     phone: '', // will validate as number
     address: '',
     postalCode: ''
@@ -22,6 +33,7 @@ function Checkout() {
 
   const nameRegex = /^[A-Za-zА-Яа-яЁёЇїІіЄєҐґ'\s-]{1,30}$/;
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const schema = Yup.object().shape({
     firstName: Yup.string()
       .required('First name is required')
@@ -33,7 +45,7 @@ function Checkout() {
       .max(30, 'Max length is 30 characters'),
     email: Yup.string()
       .required('Email is required')
-      .email('Email is incorrect'),
+      .matches(emailRegex, 'Email is incorrect'),
     phone: Yup.number()
       .typeError('Phone must contain digits only (no spaces or symbols)')
       .required('Phone is required')
@@ -63,6 +75,13 @@ function Checkout() {
           setSubmitting(true);
           // create a simple order id
           const orderId = `ORD-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+          // save last order for this user
+          try {
+            const who = getUserEmail() || values.email;
+            saveLastOrderForCurrentUser({ orderId, values, when: Date.now(), by: who });
+          } catch (e) {
+            console.error('saveLastOrder error', e);
+          }
           // clear cart
           dispatch(clearCart());
           // navigate to success with state

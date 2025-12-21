@@ -6,6 +6,7 @@ export const CLEAR_CART = 'CLEAR_CART';
 export const INCREMENT_ITEM_HEIGHT = 'INCREMENT_ITEM_HEIGHT';
 export const DECREMENT_ITEM_HEIGHT = 'DECREMENT_ITEM_HEIGHT';
 export const SET_ITEM_HEIGHT = 'SET_ITEM_HEIGHT';
+export const SET_CART = 'SET_CART';
 
 export const addToCart = (product) => ({
   type: ADD_TO_CART,
@@ -43,3 +44,5 @@ export const setItemHeight = (id, height) => ({
   type: SET_ITEM_HEIGHT,
   payload: { id, height }
 });
+
+export const setCart = (cart) => ({ type: SET_CART, payload: cart });
