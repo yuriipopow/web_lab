@@ -1,0 +1,44 @@
+[
+  {
+    "id": "t3",
+    "manufacturer_name": "Смерека",
+    "height_cm": 150,
+    "price_uah": 1250,
+    "material": "ПВХ"
+  },
+  {
+    "id": "t4",
+    "manufacturer_name": "Зимовий Сон",
+    "height_cm": 120,
+    "price_uah": 10000,
+    "material": "Мішура"
+  },
+  {
+    "id": "t5",
+    "manufacturer_name": "Королівська",
+    "height_cm": 250,
+    "price_uah": 15000,
+    "material": "Литий поліетилен"
+  },
+  {
+    "id": "t6",
+    "manufacturer_name": "Витончена",
+    "height_cm": 180,
+    "price_uah": 3200,
+    "material": "Литий поліетилен"
+  },
+  {
+    "id": "t7",
+    "manufacturer_name": "Пухнаста",
+    "height_cm": 160,
+    "price_uah": 1850.75,
+    "material": "ПВХ"
+  },
+  {
+    "id": "mjgc6zs1q4r",
+    "manufacturer_name": "Євро",
+    "height_cm": 190,
+    "price_uah": 2500,
+    "material": "ПВХ"
+  }
+]

@@ -1,42 +1,4 @@
-const STORAGE_KEY = 'artificialTreesData';
-
-// Початкові дані з унікальними ID, використовуються, якщо localStorage порожній
-const initialTreesData = [
-    { id: 't1', manufacturer_name: "ЄвроЯлинка", height_cm: 180, price_uah: 2500.50, material: "ПВХ" },
-    { id: 't2', manufacturer_name: "Княжий Двір", height_cm: 210, price_uah: 5800.00, material: "Литий поліетилен" },
-    { id: 't3', manufacturer_name: "Смерека", height_cm: 150, price_uah: 1250.00, material: "ПВХ" },
-    { id: 't4', manufacturer_name: "Зимовий Сон", height_cm: 120, price_uah: 999.99, material: "Мішура" },
-    { id: 't5', manufacturer_name: "Королівська", height_cm: 250, price_uah: 15000.00, material: "Литий поліетилен" },
-    { id: 't6', manufacturer_name: "Витончена", height_cm: 180, price_uah: 3200.00, material: "Литий поліетилен" },
-    { id: 't7', manufacturer_name: "Пухнаста", height_cm: 160, price_uah: 1850.75, material: "ПВХ" },
-];
-
-/**
- * Завантажує дані з localStorage або ініціалізує їх.
- * @returns {Array<Object>} Масив об'єктів ялинок.
- */
-function loadTrees() {
-    const storedData = localStorage.getItem(STORAGE_KEY);
-    if (storedData) {
-        try {
-            return JSON.parse(storedData);
-        } catch (e) {
-            console.error("Помилка парсингу даних з localStorage:", e);
-            return initialTreesData;
-        }
-    }
-    // Ініціалізуємо localStorage початковими даними при першому запуску
-    saveTrees(initialTreesData);
-    return initialTreesData;
-}
-
-/**
- * Зберігає масив ялинок у localStorage.
- * @param {Array<Object>} trees - Масив об'єктів ялинок для збереження.
- */
-function saveTrees(trees) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(trees));
-}
+const API_BASE = '/api/trees';
 
 let currentTrees = [];
 
@@ -73,6 +35,7 @@ function renderTrees(trees) {
                        class="px-4 py-2 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600 transition duration-150 text-sm">
                        Редагувати
                     </a>
+                            <button data-id="${tree.id}" class="delete-btn ml-3 px-4 py-2 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-600 transition duration-150 text-sm">Видалити</button>
                 </div>
             `;
             treesList.insertAdjacentHTML('beforeend', treeCardHtml);
@@ -80,6 +43,27 @@ function renderTrees(trees) {
     }
 
     calculateTotal(trees);
+
+    // Attach delete handlers
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            const id = btn.getAttribute('data-id');
+            if (!id) return;
+            const ok = confirm('Ви впевнені, що бажаєте видалити цю ялинку?');
+            if (!ok) return;
+            try {
+                const resp = await fetch(`/api/trees/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                if (resp.ok) {
+                    updateDisplay();
+                } else {
+                    const err = await resp.json().catch(()=>({ error: 'Delete failed' }));
+                    alert(err.error || 'Не вдалося видалити запис.');
+                }
+            } catch (err) {
+                alert('Помилка мережі при видаленні.');
+            }
+        });
+    });
 }
 
 /**
@@ -95,21 +79,19 @@ function calculateTotal(trees) {
 /**
  * Фільтрує та сортує дані на основі поточних значень полів пошуку та сортування.
  */
-function updateDisplay() {
-    const allTrees = loadTrees(); // Завантажуємо актуальні дані
+async function updateDisplay() {
+    const resp = await fetch(API_BASE);
+    const allTrees = await resp.json();
     const searchText = searchInput.value.toLowerCase().trim();
     const sortValue = sortSelect.value;
 
-    // 1. Фільтрація (Search option)
     const filteredTrees = allTrees.filter(tree => {
         const matchesManufacturer = tree.manufacturer_name.toLowerCase().includes(searchText);
         const matchesMaterial = tree.material.toLowerCase().includes(searchText);
         return matchesManufacturer || matchesMaterial;
     });
 
-    // 2. Сортування (Sort option)
     let sortedTrees = [...filteredTrees];
-
     if (sortValue !== 'default') {
         sortedTrees.sort((a, b) => {
             if (sortValue === 'price_asc') return a.price_uah - b.price_uah;

@@ -1,39 +1,6 @@
-const STORAGE_KEY = 'artificialTreesData';
+// Використовуємо REST API для збереження даних (POST / PUT)
 
-/**
- * Допоміжна функція для генерації простого унікального ID.
- * @returns {string} Унікальний рядок.
- */
-function generateUniqueId() {
-    return Date.now().toString(36) + Math.random().toString(36).substring(2, 5);
-}
-
-/**
- * Завантажує дані з localStorage.
- * @returns {Array<Object>} Масив об'єктів ялинок.
- */
-function loadTrees() {
-    const storedData = localStorage.getItem(STORAGE_KEY);
-    if (storedData) {
-        try {
-            return JSON.parse(storedData);
-        } catch (e) {
-            console.error("Помилка парсингу даних з localStorage:", e);
-            return [];
-        }
-    }
-    return [];
-}
-
-/**
- * Зберігає масив ялинок у localStorage.
- * @param {Array<Object>} trees - Масив об'єктів ялинок для збереження.
- */
-function saveTrees(trees) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(trees));
-}
-
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const form = document.getElementById('treeForm');
     const pageTitle = document.getElementById('pageTitle');
     const formHeader = document.getElementById('formHeader');
@@ -57,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mode = urlParams.get('mode') === 'edit' ? 'edit' : 'create';
     const itemId = urlParams.get('id');
     let currentItem = null;
+    const API_BASE = '/api/trees';
 
     /**
      * Відображає стилізоване модальне вікно з повідомленням.
@@ -96,8 +64,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Налаштування сторінки відповідно до режиму
     if (mode === 'edit' && itemId) {
-        const trees = loadTrees();
-        currentItem = trees.find(t => t.id === itemId);
+        try {
+            const resp = await fetch(`${API_BASE}/${itemId}`);
+            if (!resp.ok) throw new Error('Not found');
+            currentItem = await resp.json();
+        } catch (e) {
+            currentItem = null;
+        }
 
         if (currentItem) {
             pageTitle.textContent = 'Редагування Ялинки';
@@ -124,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /**
      * Обробка форми.
      */
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         // 1. Збір та валідація даних
@@ -153,29 +126,40 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // 2. Збереження даних
-        let trees = loadTrees();
         const navigateUrl = 'index.html';
 
         if (mode === 'create') {
-            const newTree = {
-                id: generateUniqueId(),
-                ...data
-            };
-            trees.push(newTree);
-            saveTrees(trees);
-            
-            showModal('Успіх!', `Ялинку "${data.manufacturer_name}" успішно створено.`, 'Повернутися до списку', navigateUrl);
-            form.reset();
+            // Create via API
+            try {
+                const resp = await fetch(API_BASE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.error || 'Create failed');
+                }
+                showModal('Успіх!', `Ялинку "${data.manufacturer_name}" успішно створено.`, 'Повернутися до списку', navigateUrl);
+                form.reset();
+            } catch (e) {
+                showModal('Помилка', e.message || 'Не вдалося створити запис.');
+            }
 
         } else if (mode === 'edit' && currentItem) {
-            // Знаходимо індекс елемента і оновлюємо його
-            const index = trees.findIndex(t => t.id === currentItem.id);
-            if (index !== -1) {
-                trees[index] = { ...currentItem, ...data };
-                saveTrees(trees);
+            try {
+                const resp = await fetch(`${API_BASE}/${currentItem.id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.error || 'Update failed');
+                }
                 showModal('Успіх!', `Ялинку "${data.manufacturer_name}" успішно оновлено.`, 'Повернутися до списку', navigateUrl);
-            } else {
-                 showModal('Помилка', 'Не вдалося знайти елемент для оновлення.', 'OK');
+            } catch (e) {
+                showModal('Помилка', e.message || 'Не вдалося оновити запис.');
             }
         }
     });
